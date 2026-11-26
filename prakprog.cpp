@@ -15,7 +15,7 @@ struct MataKuliah {
     string nama;
     float target;
     int n;
-    Komponen data[20];
+    Komponen data[50];
     int indeksCari;
     float nilaiSementara;
     float nilaiDicari;
@@ -48,10 +48,7 @@ float hitungNilaiSementara(Komponen data[], int n, int indeksCari) {
     return total;
 }
 
-// Input dan perhitungan untuk satu mata kuliah
-// Mengembalikan false jika ada input yang tidak valid
 bool inputMataKuliah(MataKuliah &mk) {
-    // nama pendek agar sama dengan kode awal
     Komponen *data = mk.data;
     float &target = mk.target;
     int &n = mk.n;
@@ -61,7 +58,6 @@ bool inputMataKuliah(MataKuliah &mk) {
     int pilihan;
     int totalBobot = 0;
 
-    // INPUT TARGET
     cout << "Masukkan target nilai akhir (0-100): ";
     cin >> target;
 
@@ -74,8 +70,8 @@ bool inputMataKuliah(MataKuliah &mk) {
     cout << "Masukkan banyak komponen penilaian: ";
     cin >> n;
 
-    if (!cin || n < 1 || n > 20) {
-        cout << "Jumlah komponen harus 1-20!";
+    if (!cin || n < 1 || n > 50) {
+        cout << "Jumlah komponen harus 1-50!";
         return false;
     }
 
@@ -103,17 +99,14 @@ bool inputMataKuliah(MataKuliah &mk) {
                     cout << "Bobot tidak boleh negatif!\n";
             } while (data[i].bobot < 0);
 
-            // i + 1 = hanya komponen yang sudah terisi
             totalBobot = hitungTotalBobot(data, i + 1);
         }
 
-        // VALIDASI TOTAL BOBOT
         if (totalBobot != 100)
             cout << "\nTotal bobot harus 100%!\nSilakan input ulang.\n";
 
     } while (totalBobot != 100);
 
-    // MEMILIH KOMPONEN YANG INGIN DICARI
     cout << "\n====================================\n";
     cout << "PILIH KOMPONEN YANG INGIN DICARI\n";
     cout << "====================================\n";
@@ -137,14 +130,12 @@ bool inputMataKuliah(MataKuliah &mk) {
         return false;
     }
 
-    // INPUT NILAI KOMPONEN LAINNYA
     cout << "\n====================================\n";
     cout << "       INPUT NILAI KOMPONEN\n";
     cout << "====================================\n";
 
     for (int i = 0; i < n; i++) {
 
-        // Komponen yang dicari tidak perlu diinput nilainya
         if (i == indeksCari) {
             data[i].banyakNilai = 0;
             data[i].rataRata = 0;
@@ -153,7 +144,6 @@ bool inputMataKuliah(MataKuliah &mk) {
                  << " dilewati karena merupakan komponen yang dicari.\n";
         }
 
-        // Input nilai komponen lainnya
         else {
 
             cout << "Banyak nilai " << data[i].nama << ": ";
@@ -183,17 +173,14 @@ bool inputMataKuliah(MataKuliah &mk) {
         }
     }
 
-    // MENGHITUNG NILAI SEMENTARA
     nilaiSementara = hitungNilaiSementara(
         data, n, indeksCari
     );
 
-    // MENGHITUNG NILAI YANG DIBUTUHKAN
     nilaiDicari =
         (target - nilaiSementara) * 100.0
         / data[indeksCari].bobot;
 
-    // OUTPUT HASIL
     cout << fixed << setprecision(2);
 
     cout << "\n====================================\n";
@@ -227,7 +214,6 @@ bool inputMataKuliah(MataKuliah &mk) {
     return true;
 }
 
-// SEQUENTIAL SEARCH: mencari mata kuliah berdasarkan nama
 int cariMataKuliah(MataKuliah daftar[], int jumlah, string namaCari) {
     for (int i = 0; i < jumlah; i++) {
         if (daftar[i].nama == namaCari) return i;
@@ -235,8 +221,6 @@ int cariMataKuliah(MataKuliah daftar[], int jumlah, string namaCari) {
     return -1;
 }
 
-// SEARCH NILAI MAKSIMUM: mata kuliah yang paling butuh dikejar
-// (hanya yang targetnya belum aman tetapi masih bisa tercapai)
 int cariPalingButuhDikejar(MataKuliah daftar[], int jumlah) {
     int hasil = -1;
     for (int i = 0; i < jumlah; i++) {
@@ -262,18 +246,17 @@ int main() {
     static MataKuliah daftar[20];
     int jumlah;
 
-    cout << "Masukkan banyak mata kuliah (1-20): ";
+    cout << "Masukkan banyak mata kuliah: ";
     cin >> jumlah;
 
-    if (!cin || jumlah < 1 || jumlah > 20) {
-        cout << "Jumlah mata kuliah harus 1-20!";
+    if (!cin || jumlah < 1 || jumlah > 50) {
+        cout << "Jumlah mata kuliah harus 1-50!";
         return 0;
     }
 
     for (int i = 0; i < jumlah; i++) {
         cout << "\n########## MATA KULIAH KE-" << i + 1 << " ##########\n";
 
-        // nama tidak boleh kembar supaya hasil pencarian jelas
         do {
             cout << "Nama mata kuliah (tanpa spasi): ";
             if (!(cin >> daftar[i].nama)) return 0;
