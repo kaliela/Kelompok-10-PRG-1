@@ -2,7 +2,6 @@
 #include <iomanip>
 #include <string>
 using namespace std;
-//hi
 
 struct Komponen {
     string nama;
