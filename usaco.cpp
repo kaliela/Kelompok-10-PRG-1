@@ -398,7 +398,7 @@ void menuSearching(MataKuliah daftar[], int jumlah) {
 }
 
 int main() {
-    static MataKuliah daftar[MAKS_MK];
+    MataKuliah daftar[MAKS_MK];
     int jumlah = 0;
     int menu;
 
