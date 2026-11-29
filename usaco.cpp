@@ -101,13 +101,6 @@ int statusMK(MataKuliah &mk) {
     return 1;
 }
 
-int cariMataKuliah(MataKuliah daftar[], int jumlah, string namaCari) {
-    for (int i = 0; i < jumlah; i++) {
-        if (daftar[i].nama == namaCari) return i;
-    }
-    return -1;
-}
-
 void inputMataKuliah(MataKuliah &mk) {
     int totalBobot = 0;
 
@@ -380,13 +373,9 @@ int main() {
                     cout << "\n---------- MATA KULIAH KE-" << jumlah + 1 << " ----------\n";
 
                     string nama;
-                    do {
                         cout << "Nama mata kuliah (tanpa spasi): ";
                         cin >> nama;
-                        if (cariMataKuliah(daftar, jumlah, nama) != -1)
-                            cout << "Nama sudah dipakai!\n";
-                    } while (cariMataKuliah(daftar, jumlah, nama) != -1);
-
+                        
                     daftar[jumlah].nama = nama;
                     inputMataKuliah(daftar[jumlah]);
                     jumlah++;
