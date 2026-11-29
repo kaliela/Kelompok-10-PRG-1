@@ -196,7 +196,19 @@ void inputMataKuliah(MataKuliah &mk) {
     cout << "Komponen yang dipilih: " << mk.data[mk.indeksCari].nama << endl;
     cout << "Bobot komponen       : " << mk.data[mk.indeksCari].bobot << "%\n";
     cout << "Nilai sementara      : " << mk.nilaiSementara << endl;
-    cout << "====================================\n";
+    
+    if (mk.nilaiDicari > 100) {
+        cout << "\nTarget nilai tidak bisa tercapai.";
+    }
+    else if (mk.nilaiDicari < 0) {
+        cout << "\nTarget nilai sudah tercapai.";
+    }
+    else {
+        cout << "\nRata-rata nilai " << mk.data[mk.indeksCari].nama
+            << " yang harus didapatkan: " << mk.nilaiDicari;
+    }
+
+    cout << "\n====================================\n";
 }
 
 void tampilkanStatus(MataKuliah &mk) {
