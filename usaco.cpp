@@ -347,43 +347,50 @@ int main() {
             cin >> menu;
         }
 
-        if (menu == 1) {
-            if (jumlah >= MAKS_MK) {
-                cout << "Daftar mata kuliah sudah penuh!\n";
-            }
-            else {
-                inputMataKuliah(daftar[jumlah]);
-                jumlah++;
-            }
-        }
-        else if (menu == 2) {
-            if (jumlah == 0) {
-                cout << "Belum ada mata kuliah.\n";
-            }
-            else {
-                tampilkanSemua(daftar, jumlah);
-            }
-        }
-        else if (menu == 3) {
-            if (jumlah == 0) {
-                cout << "Belum ada mata kuliah.\n";
-            }
-            else {
-                menuSorting(daftar, jumlah);
-            }
-        }
-        else if (menu == 4) {
-            if (jumlah == 0) {
-                cout << "Belum ada mata kuliah.\n";
-            }
-            else {
-                menuSearching(daftar, jumlah);
-            }
+        switch (menu) {
+            case 1:
+                if (jumlah >= MAKS_MK) {
+                    cout << "Daftar mata kuliah sudah penuh!\n";
+                }
+                else {
+                    inputMataKuliah(daftar[jumlah]);
+                    jumlah++;
+                }
+                break;
+
+            case 2:
+                if (jumlah == 0) {
+                    cout << "Belum ada mata kuliah.\n";
+                }
+                else {
+                    tampilkanSemua(daftar, jumlah);
+                }
+                break;
+
+            case 3:
+                if (jumlah == 0) {
+                    cout << "Belum ada mata kuliah.\n";
+                }
+                else {
+                    menuSorting(daftar, jumlah);
+                }
+                break;
+
+            case 4:
+                if (jumlah == 0) {
+                    cout << "Belum ada mata kuliah.\n";
+                }
+                else {
+                    menuSearching(daftar, jumlah);
+                }
+                break;
+
+            case 0:
+                cout << "\nProgram selesai.\n";
+                break;
         }
 
     } while (menu != 0);
-
-    cout << "\nProgram selesai.\n";
 
     return 0;
 }
