@@ -332,69 +332,17 @@ int cariPalingButuhDikejar(MataKuliah daftar[], int jumlah) {
 }
 
 void menuSearching(MataKuliah daftar[], int jumlah) {
-    int pilih;
-    do {
-        cout << "\n=========== MENU SEARCHING ===========\n";
-        cout << "1. Cari berdasarkan nama\n";
-        cout << "2. Cari yang paling butuh dikejar\n";
-        cout << "3. Cari berdasarkan status\n";
-        cout << "0. Kembali\n";
-        cout << "Pilihan: ";
-        pilih = bacaInt(0, 3);
-
-        switch (pilih) {
-            case 1: {
-                string namaCari;
-                cout << "Nama mata kuliah: ";
-                cin >> namaCari;
-
-                int i = cariMataKuliah(daftar, jumlah, namaCari);
-                if (i == -1) {
-                    cout << "Mata kuliah tidak ditemukan.\n";
-                } else {
-                    cout << endl;
-                    tampilkanRingkas(daftar[i]);
-                }
-                break;
-            }
-            case 2: {
-                int i = cariPalingButuhDikejar(daftar, jumlah);
-                if (i == -1) {
-                    cout << "Tidak ada target yang masih bisa dikejar.\n";
-                } else {
-                    cout << "\nPaling butuh dikejar: " << daftar[i].nama << endl;
-                    tampilkanStatus(daftar[i]);
-                }
-
-                for (int j = 0; j < jumlah; j++) {
-                    if (statusMK(daftar[j]) == 2)
-                        cout << "Catatan: target " << daftar[j].nama
-                             << " tidak bisa tercapai.\n";
-                }
-                break;
-            }
-            case 3: {
-                cout << "1. Sudah tercapai\n";
-                cout << "2. Masih bisa dikejar\n";
-                cout << "3. Tidak bisa tercapai\n";
-                cout << "Pilih status: ";
-                int s = bacaInt(1, 3) - 1;
-
-                bool ada = false;
-                for (int i = 0; i < jumlah; i++) {
-                    if (statusMK(daftar[i]) == s) {
-                        tampilkanRingkas(daftar[i]);
-                        ada = true;
-                    }
-                }
-                if (!ada) cout << "Tidak ada mata kuliah dengan status tersebut.\n";
-                break;
-            }
-            case 0:
-                break;
-        }
-
-    } while (pilih != 0);
+    int i = cariPalingButuhDikejar(daftar, jumlah);
+    if (i == -1) {
+        cout << "Tidak ada target yang masih bisa dikejar.\n";
+    } else {
+        cout << "\nPaling butuh dikejar: " << daftar[i].nama << endl;
+        tampilkanStatus(daftar[i]);
+    }
+    for (int j = 0; j < jumlah; j++) {
+        if (statusMK(daftar[j]) == 2)
+            cout << "Catatan: target " << daftar[j].nama << " tidak bisa tercapai.\n";
+    }
 }
 
 int main() {
