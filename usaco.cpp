@@ -23,55 +23,6 @@ struct MataKuliah {
     float nilaiDicari;
 };
 
-void bersihkanInput() {
-    cin.clear();
-    cin.ignore(1000, '\n');
-}
-
-int bacaInt(int minimal, int maksimal) {
-    int x;
-    bool valid;
-
-    do {
-        cin >> x;
-
-        if (!cin || x < minimal || x > maksimal) {
-            cout << "Input tidak valid! Masukkan angka "
-                 << minimal << "-" << maksimal << ": ";
-            bersihkanInput();
-            valid = false;
-        } else {
-            bersihkanInput();
-            valid = true;
-        }
-
-    } while (!valid);
-
-    return x;
-}
-
-float bacaFloat(float minimal, float maksimal) {
-    float x;
-    bool valid;
-
-    do {
-        cin >> x;
-
-        if (!cin || x < minimal || x > maksimal) {
-            cout << "Input tidak valid! Masukkan angka "
-                 << minimal << "-" << maksimal << ": ";
-            bersihkanInput();
-            valid = false;
-        } else {
-            bersihkanInput();
-            valid = true;
-        }
-
-    } while (!valid);
-
-    return x;
-}
-
 int hitungTotalBobot(Komponen data[], int n) {
     if (n == 0) return 0;
     return data[n - 1].bobot + hitungTotalBobot(data, n - 1);
@@ -105,10 +56,20 @@ void inputMataKuliah(MataKuliah &mk) {
     int totalBobot = 0;
 
     cout << "Masukkan target nilai akhir (0-100): ";
-    mk.target = bacaFloat(0, 100);
+    cin >> mk.target;
+
+    while (mk.target < 0 || mk.target > 100) {
+        cout << "Input tidak valid! Masukkan angka 0-100: ";
+        cin >> mk.target;
+    }
 
     cout << "Masukkan banyak komponen penilaian (1-10): ";
-    mk.n = bacaInt(1, 10);
+    cin >> mk.n;
+
+    while (mk.n < 1 || mk.n > 10) {
+        cout << "Input tidak valid! Masukkan angka 1-10: ";
+        cin >> mk.n;
+    }
 
     do {
         for (int i = 0; i < mk.n; i++) {
@@ -118,7 +79,12 @@ void inputMataKuliah(MataKuliah &mk) {
             cin >> mk.data[i].nama;
 
             cout << "Bobot komponen (%): ";
-            mk.data[i].bobot = bacaInt(0, 100);
+            cin >> mk.data[i].bobot;
+
+            while (mk.data[i].bobot < 0 || mk.data[i].bobot > 100) {
+                cout << "Input tidak valid! Masukkan angka 0-100: ";
+                cin >> mk.data[i].bobot;
+            }
         }
 
         totalBobot = hitungTotalBobot(mk.data, mk.n);
@@ -138,13 +104,23 @@ void inputMataKuliah(MataKuliah &mk) {
 
     do {
         cout << "\nMasukkan pilihan: ";
-        int pilihan = bacaInt(1, mk.n);
-        mk.indeksCari = pilihan - 1;
+        int pilihan;
+        cin >> pilihan;
 
-        if (mk.data[mk.indeksCari].bobot <= 0)
-            cout << "Bobot komponen yang dipilih harus lebih dari 0!\n";
+        if (pilihan < 1 || pilihan > mk.n) {
+            cout << "Pilihan tidak valid!\n";
+            mk.indeksCari = -1;
+        }
+        else {
+            mk.indeksCari = pilihan - 1;
 
-    } while (mk.data[mk.indeksCari].bobot <= 0);
+            if (mk.data[mk.indeksCari].bobot <= 0) {
+                cout << "Bobot komponen yang dipilih harus lebih dari 0!\n";
+                mk.indeksCari = -1;
+            }
+        }
+
+    } while (mk.indeksCari == -1);
 
     cout << "\n====================================\n";
     cout << "       INPUT NILAI KOMPONEN\n";
@@ -161,11 +137,23 @@ void inputMataKuliah(MataKuliah &mk) {
         }
         else {
             cout << "\nBanyak nilai " << mk.data[i].nama << " (1-100): ";
-            mk.data[i].banyakNilai = bacaInt(1, 100);
+            cin >> mk.data[i].banyakNilai;
+
+            while (mk.data[i].banyakNilai < 1 ||
+                   mk.data[i].banyakNilai > 100) {
+                cout << "Input tidak valid! Masukkan angka 1-100: ";
+                cin >> mk.data[i].banyakNilai;
+            }
 
             for (int j = 0; j < mk.data[i].banyakNilai; j++) {
                 cout << "Nilai ke-" << j + 1 << " (0-100): ";
-                mk.data[i].nilai[j] = bacaFloat(0, 100);
+                cin >> mk.data[i].nilai[j];
+
+                while (mk.data[i].nilai[j] < 0 ||
+                       mk.data[i].nilai[j] > 100) {
+                    cout << "Input tidak valid! Masukkan angka 0-100: ";
+                    cin >> mk.data[i].nilai[j];
+                }
             }
 
             mk.data[i].rataRata = hitungRataRata(
@@ -175,7 +163,9 @@ void inputMataKuliah(MataKuliah &mk) {
         }
     }
 
-    mk.nilaiSementara = hitungNilaiSementara(mk.data, mk.n, mk.indeksCari);
+    mk.nilaiSementara = hitungNilaiSementara(
+        mk.data, mk.n, mk.indeksCari
+    );
 
     mk.nilaiDicari = (mk.target - mk.nilaiSementara) * 100.0
                      / mk.data[mk.indeksCari].bobot;
@@ -188,8 +178,8 @@ void inputMataKuliah(MataKuliah &mk) {
     cout << "Target nilai akhir   : " << mk.target << endl;
     cout << "Komponen yang dipilih: " << mk.data[mk.indeksCari].nama << endl;
     cout << "Bobot komponen       : " << mk.data[mk.indeksCari].bobot << "%\n";
-    cout << "Nilai sementara      : " << mk.nilaiSementara << endl;
-    
+    cout << "Nilai sementara     : " << mk.nilaiSementara << endl;
+
     if (mk.nilaiDicari > 100) {
         cout << "\nTarget nilai tidak bisa tercapai.";
     }
@@ -198,7 +188,7 @@ void inputMataKuliah(MataKuliah &mk) {
     }
     else {
         cout << "\nRata-rata nilai " << mk.data[mk.indeksCari].nama
-            << " yang harus didapatkan: " << mk.nilaiDicari;
+             << " yang harus didapatkan: " << mk.nilaiDicari;
     }
 
     cout << "\n====================================\n";
@@ -237,7 +227,7 @@ void tampilkanSemua(MataKuliah daftar[], int jumlah) {
 }
 
 void tampilkanSorting(MataKuliah daftar[], int jumlah, bool ascending) {
-    int idx[MAKS_MK];  
+    int idx[MAKS_MK];
     int m = 0;
 
     for (int i = 0; i < jumlah; i++) {
@@ -249,15 +239,20 @@ void tampilkanSorting(MataKuliah daftar[], int jumlah, bool ascending) {
 
     for (int i = 0; i < m - 1; i++) {
         int pilih = i;
+
         for (int j = i + 1; j < m; j++) {
             if (ascending) {
-                if (daftar[idx[j]].nilaiDicari < daftar[idx[pilih]].nilaiDicari)
+                if (daftar[idx[j]].nilaiDicari <
+                    daftar[idx[pilih]].nilaiDicari)
                     pilih = j;
-            } else {
-                if (daftar[idx[j]].nilaiDicari > daftar[idx[pilih]].nilaiDicari)
+            }
+            else {
+                if (daftar[idx[j]].nilaiDicari >
+                    daftar[idx[pilih]].nilaiDicari)
                     pilih = j;
             }
         }
+
         int temp = idx[i];
         idx[i] = idx[pilih];
         idx[pilih] = temp;
@@ -279,16 +274,19 @@ void tampilkanSorting(MataKuliah daftar[], int jumlah, bool ascending) {
 
     cout << "\n--- Sudah tercapai ---\n";
     bool ada = false;
+
     for (int i = 0; i < jumlah; i++) {
         if (statusMK(daftar[i]) == 0) {
             cout << "- " << daftar[i].nama << endl;
             ada = true;
         }
     }
+
     if (!ada) cout << "(tidak ada)\n";
 
     cout << "\n--- Tidak bisa tercapai ---\n";
     ada = false;
+
     for (int i = 0; i < jumlah; i++) {
         if (statusMK(daftar[i]) == 2) {
             cout << "- " << daftar[i].nama << " (butuh "
@@ -297,11 +295,13 @@ void tampilkanSorting(MataKuliah daftar[], int jumlah, bool ascending) {
             ada = true;
         }
     }
+
     if (!ada) cout << "(tidak ada)\n";
 }
 
 void menuSorting(MataKuliah daftar[], int jumlah) {
     int pilih;
+
     do {
         cout << "\n=========== MENU SORTING ===========\n";
         cout << "(berdasarkan nilai yang harus dikejar)\n";
@@ -309,7 +309,12 @@ void menuSorting(MataKuliah daftar[], int jumlah) {
         cout << "2. Descending (besar ke kecil)\n";
         cout << "0. Kembali\n";
         cout << "Pilihan: ";
-        pilih = bacaInt(0, 2);
+        cin >> pilih;
+
+        while (pilih < 0 || pilih > 2) {
+            cout << "Pilihan tidak valid! Masukkan angka 0-2: ";
+            cin >> pilih;
+        }
 
         switch (pilih) {
             case 1:
@@ -327,26 +332,33 @@ void menuSorting(MataKuliah daftar[], int jumlah) {
 
 int cariPalingButuhDikejar(MataKuliah daftar[], int jumlah) {
     int hasil = -1;
+
     for (int i = 0; i < jumlah; i++) {
         if (statusMK(daftar[i]) == 1) {
-            if (hasil == -1 || daftar[i].nilaiDicari > daftar[hasil].nilaiDicari)
+            if (hasil == -1 ||
+                daftar[i].nilaiDicari > daftar[hasil].nilaiDicari)
                 hasil = i;
         }
     }
+
     return hasil;
 }
 
 void menuSearching(MataKuliah daftar[], int jumlah) {
     int i = cariPalingButuhDikejar(daftar, jumlah);
+
     if (i == -1) {
         cout << "Tidak ada target yang masih bisa dikejar.\n";
-    } else {
+    }
+    else {
         cout << "\nPaling butuh dikejar: " << daftar[i].nama << endl;
         tampilkanStatus(daftar[i]);
     }
+
     for (int j = 0; j < jumlah; j++) {
         if (statusMK(daftar[j]) == 2)
-            cout << "Catatan: target " << daftar[j].nama << " tidak bisa tercapai.\n";
+            cout << "Catatan: target " << daftar[j].nama
+                 << " tidak bisa tercapai.\n";
     }
 }
 
@@ -363,43 +375,55 @@ int main() {
         cout << "4. Searching\n";
         cout << "0. Keluar\n" << endl;
         cout << "Pilihan: ";
-        menu = bacaInt(0, 4);
+        cin >> menu;
+
+        while (menu < 0 || menu > 4) {
+            cout << "Pilihan tidak valid! Masukkan angka 0-4: ";
+            cin >> menu;
+        }
 
         switch (menu) {
             case 1: {
                 if (jumlah >= MAKS_MK) {
-                    cout << "Daftar penuh (maks " << MAKS_MK << " mata kuliah).\n";
-                } else {
-                    cout << "\n---------- MATA KULIAH KE-" << jumlah + 1 << " ----------\n";
+                    cout << "Daftar penuh (maks "
+                         << MAKS_MK << " mata kuliah).\n";
+                }
+                else {
+                    cout << "\n---------- MATA KULIAH KE-"
+                         << jumlah + 1 << " ----------\n";
 
                     string nama;
-                        cout << "Nama mata kuliah (tanpa spasi): ";
-                        cin >> nama;
-                        
+                    cout << "Nama mata kuliah (tanpa spasi): ";
+                    cin >> nama;
+
                     daftar[jumlah].nama = nama;
                     inputMataKuliah(daftar[jumlah]);
                     jumlah++;
                 }
                 break;
             }
+
             case 2:
                 if (jumlah == 0)
                     cout << "Belum ada data. Tambah mata kuliah terlebih dahulu! (Menu 1).\n";
                 else
                     tampilkanSemua(daftar, jumlah);
                 break;
+
             case 3:
                 if (jumlah == 0)
                     cout << "Belum ada data. Tambah mata kuliah dulu (menu 1).\n";
                 else
                     menuSorting(daftar, jumlah);
                 break;
+
             case 4:
                 if (jumlah == 0)
                     cout << "Belum ada data. Tambah mata kuliah dulu (menu 1).\n";
                 else
                     menuSearching(daftar, jumlah);
                 break;
+
             case 0:
                 cout << "Terima kasih!\n";
                 break;
