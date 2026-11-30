@@ -135,7 +135,7 @@ void inputMataKuliah(MataKuliah &mk) {
     for (int i = 0; i < mk.n; i++) {
         if (i != mk.indeksCari) {
             cout << "\nJumlah nilai " << mk.data[i].nama
-                 << " yang sudah diperoleh (1-100): ";
+                 << " yang sudah diperoleh: ";
             cin >> mk.data[i].banyakNilai;
 
             while (mk.data[i].banyakNilai < 1 ||
