@@ -8,11 +8,11 @@ Proyek ini disusun untuk memenuhi tugas mata kuliah Pemrograman Dasar / Algoritm
 
 ## 👥 Anggota Kelompok 10
 
-1. **Siddiq Insan Syahada**
-2. **Takbir Cendekia Aswaja**
-3. **Amelia Heidi Setiawan**
-4. **Kalila Indri Sahasika**
-5. **Muhammad Nashir Al Haq**
+1. **Amelia Heidi Setiawan - 26/587059/PA/24746**
+2. **Kalila Indri Sahasika - 26/588392/PA/24806**
+3. **Muhammad Nashir Al Haq - 26/587395/PA/24760**
+4. **Siddiq Insan Syahada - 26/580786/PA/24334**
+5. **Takbir Cendekia Aswaja - 26/587059/PA/24733**
 
 ---
 
