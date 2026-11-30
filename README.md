@@ -1,6 +1,6 @@
 # 🎯 Tugas Project Pemorgraman Kelas PRG-1 Kelompok 10
 
-Aplikasi berbasis konsol (*Command Line Interface*) yang dibuat menggunakan bahasa pemrograman **C++** untuk membantu mahasiswa menghitung nilai minimal yang harus dicapai pada komponen penilaian tertentu (seperti UAS, Proyek Akhir, atau Kuis) agar dapat memenuhi target nilai akhir mata kuliah yang diinginkan.
+Aplikasi berbasis konsol yang dibuat menggunakan bahasa pemrograman **C++** untuk membantu mahasiswa menghitung nilai minimal yang harus dicapai pada komponen penilaian tertentu (seperti UAS, Proyek Akhir, atau Kuis) agar dapat memenuhi target nilai akhir mata kuliah yang diinginkan.
 
 Proyek ini disusun untuk memenuhi tugas mata kuliah Pemrograman Dasar / Algoritma dan Pemrograman.
 
@@ -56,33 +56,6 @@ $$\text{Nilai Minimal Dicari} = \frac{(\text{Target Nilai} - \text{Nilai Sementa
 
 ---
 
-## 🚀 Cara Menjalankan Program
-
-### Prasyarat
-Pastikan komputer Anda sudah terinstal compiler C++ seperti **GCC (g++)**, **MinGW**, atau IDE seperti **Code::Blocks**, **Dev-C++**, maupun **Visual Studio Code**.
-
-### Langkah Kompilasi & Eksekusi
-1. *Clone* repositori ini atau unduh file kode sumber (misalnya `main.cpp`).
-   ```bash
-   git clone https://github.com/username-anda/kalkulator-target-nilai.git
-   cd kalkulator-target-nilai
-   ```
-2. Kompilasi kode program menggunakan terminal/CMD:
-   ```bash
-   g++ main.cpp -o kalkulator_nilai
-   ```
-3. Jalankan program yang telah dikompilasi:
-   * **Windows:**
-     ```bash
-     kalkulator_nilai.exe
-     ```
-   * **Linux / macOS:**
-     ```bash
-     ./kalkulator_nilai
-     ```
-
----
-
 ## 🖥️ Contoh Alur Penggunaan
 
 ```text
@@ -128,6 +101,3 @@ Mata kuliah berhasil ditambahkan!
 
 ---
 
-## 📄 Lisensi
-
-Proyek ini dibuat untuk tujuan pembelajaran dan akademik. Silakan digunakan atau dikembangkan lebih lanjut sesuai kebutuhan.
