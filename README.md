@@ -1,4 +1,4 @@
-# 🎯 Kalkulator Target Nilai Mata Kuliah
+# 🎯 Tugas Project Pemorgraman Kelas PRG-1 Kelompok 10
 
 Aplikasi berbasis konsol (*Command Line Interface*) yang dibuat menggunakan bahasa pemrograman **C++** untuk membantu mahasiswa menghitung nilai minimal yang harus dicapai pada komponen penilaian tertentu (seperti UAS, Proyek Akhir, atau Kuis) agar dapat memenuhi target nilai akhir mata kuliah yang diinginkan.
 
