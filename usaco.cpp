@@ -140,7 +140,7 @@ void inputMataKuliah(MataKuliah &mk) {
 
             while (mk.data[i].banyakNilai < 1 ||
                    mk.data[i].banyakNilai > 100) {
-                cout << "Jumlah nilai harus 1-100. Masukkan kembali: ";
+                cout << "Jumlah nilai invalid. Masukkan kembali: ";
                 cin >> mk.data[i].banyakNilai;
             }
 
